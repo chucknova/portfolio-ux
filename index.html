@@ -693,6 +693,42 @@
       display: inline-block;
     }
 
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* ── Hero name: cycles through fonts, colours and textures ── */
+    .nm { display: inline-grid; align-items: baseline; justify-items: start; vertical-align: baseline; cursor: default; }
+    .nm > .v { grid-area: 1 / 1; font-size: calc(1em * var(--s, 1)); line-height: 1; white-space: nowrap; visibility: hidden; padding: 0.04em 0.02em 0.1em; }
+    .nm > .v.on { visibility: visible; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js:not(.calm) .nm > .v.on { animation: nmIn 0.24s cubic-bezier(.2, .8, .2, 1); }
+    }
+    @keyframes nmIn { from { opacity: 0.25; transform: translateY(0.05em) scale(0.97); filter: blur(2px); } }
+    .nm .v0 { font-weight: 800; color: var(--ink); }
+    .nm .v1 { font-family: 'Fraunces', serif; font-weight: 900; color: transparent; -webkit-background-clip: text; background-clip: text;
+      background-image: linear-gradient(100deg, var(--n-a) 0%, var(--n-b) 50%, var(--n-c) 100%); }
+    .nm .v2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: transparent; -webkit-background-clip: text; background-clip: text;
+      background-image: repeating-linear-gradient(-45deg, var(--n-green) 0 3px, var(--n-green-2) 3px 6px); }
+    .nm .v3 { font-family: 'DM Serif Display', serif; font-weight: 400; color: transparent; -webkit-background-clip: text; background-clip: text;
+      background-color: var(--n-amber); background-image: var(--n-grain); background-size: 90px; }
+    .nm .v4 { font-family: 'Unbounded', sans-serif; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+    .nm .v5 { font-family: 'Caprasimo', serif; font-weight: 400; color: transparent; -webkit-background-clip: text; background-clip: text;
+      background-color: var(--n-teal-2); background-image: radial-gradient(circle, var(--n-teal) 1.5px, transparent 1.9px); background-size: 4.5px 4.5px; }
+    .nm .v6 { font-family: 'Pixelify Sans', sans-serif; font-weight: 700; color: transparent; -webkit-background-clip: text; background-clip: text;
+      background-image: conic-gradient(var(--n-violet) 25%, var(--n-violet-2) 0 50%, var(--n-violet) 0 75%, var(--n-violet-2) 0); background-size: 8px 8px; }
+    .nm .v7 { font-family: 'Archivo Black', sans-serif; font-weight: 400; color: var(--n-pink);
+      text-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink); }
+    .nm .v8 { font-family: 'Alfa Slab One', serif; font-weight: 400; color: var(--bg); background: var(--n-green); padding: 0.1em 0.14em 0.12em; border-radius: 0.08em; }
+    :root {
+      --n-a: #D9480F; --n-b: #C2255C; --n-c: #4B49C8;
+      --n-green: #1F8F5A; --n-green-2: #9BD8B6; --n-amber: #C9792C; --n-teal: #0B7285; --n-teal-2: #A9DDE4;
+      --n-violet: #4B49C8; --n-violet-2: #B9B8F2; --n-pink: #E64980;
+      --n-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.11 0 0 0 0 0.03 2.6 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    [data-theme="dark"] {
+      --n-a: #FF8A4C; --n-b: #F06595; --n-c: #A3A2FF;
+      --n-green: #5FD39A; --n-green-2: #1E5A3D; --n-amber: #E8A866; --n-teal: #5CC0CD; --n-teal-2: #164A52;
+      --n-violet: #A3A2FF; --n-violet-2: #3A3990; --n-pink: #F783AC;
+    }
+
     .hero .sub {
       margin-top: 18px;
       font-size: clamp(1.15rem, 2vw, 1.35rem);
@@ -1652,6 +1688,83 @@
         display: none;
       }
     }
+
+    /* ── Hero categories: hover a word to see the work behind it ── */
+    .hero { position: relative; }
+    .cat {
+      --c: var(--accent);
+      font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0;
+      cursor: pointer; position: relative; display: inline; white-space: nowrap;
+      text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--c) 70%, transparent);
+      text-decoration-thickness: 0.07em; text-underline-offset: 0.16em;
+      transition: color 0.25s, text-decoration-color 0.25s;
+    }
+    .cat[data-cat="fintech"] { --c: #1F8F5A; }
+    .cat[data-cat="health"] { --c: #0B7285; }
+    .cat[data-cat="gov"] { --c: #B5651D; }
+    .cat[data-cat="saas"] { --c: #4B49C8; }
+    [data-theme="dark"] .cat[data-cat="fintech"] { --c: #5FD39A; }
+    [data-theme="dark"] .cat[data-cat="health"] { --c: #5CC0CD; }
+    [data-theme="dark"] .cat[data-cat="gov"] { --c: #E8A866; }
+    [data-theme="dark"] .cat[data-cat="saas"] { --c: #A3A2FF; }
+    .cat::before {
+      content: ''; position: absolute; left: -0.08em; right: -0.08em; bottom: 0.08em; height: 0.42em; z-index: -1;
+      background: color-mix(in srgb, var(--c) 22%, transparent); border-radius: 0.12em;
+      transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease);
+    }
+    .cat:hover, .cat:focus-visible, .cat[aria-expanded="true"] { color: var(--c); text-decoration-color: transparent; }
+    .cat:hover::before, .cat:focus-visible::before, .cat[aria-expanded="true"]::before { transform: scaleX(1); }
+    .cat:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: 4px; }
+    .hero h1 { isolation: isolate; }
+    .hero h1.picking .cat:not([aria-expanded="true"]), .hero h1.picking > .w, .hero h1.picking > b { opacity: 0.45; transition: opacity 0.3s; }
+
+    .cat-pop {
+      position: absolute; z-index: 30; width: max-content; max-width: min(560px, calc(100vw - 32px));
+      padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .cat-pop[hidden] { display: none; }
+    .cat-pop .lbl { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--grey); margin: 0 2px 10px; }
+    .cat-pop .lbl b { color: var(--c); font-weight: 600; }
+    .cat-pop .cards { display: flex; gap: 10px; }
+    .cat-card {
+      width: 160px; flex: 0 0 auto; display: block; text-decoration: none; color: var(--ink);
+      border-radius: 12px; padding: 6px 6px 10px; transition: background 0.2s, transform 0.3s var(--ease);
+    }
+    a.cat-card:hover, a.cat-card:focus-visible { background: var(--tile); transform: translateY(-2px); }
+    .cat-card .im { display: block; aspect-ratio: 4 / 3; border-radius: 9px; overflow: hidden; background: var(--tile); }
+    .cat-card .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-card .im.locked { position: relative; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 10%, var(--card)); }
+    .cat-card .blur { position: absolute; inset: -12px; filter: blur(9px); opacity: 0.9; }
+    .cat-card .blur i { position: absolute; display: block; border-radius: 6px; background: color-mix(in srgb, var(--c) 45%, var(--card)); }
+    .cat-card .blur i:nth-child(1) { left: 22%; top: 20%; width: 26%; height: 70%; border-radius: 10px; }
+    .cat-card .blur i:nth-child(2) { left: 54%; top: 28%; width: 26%; height: 62%; border-radius: 10px; opacity: 0.7; }
+    .cat-card .blur i:nth-child(3) { left: 26%; top: 34%; width: 18%; height: 8%; background: var(--card); }
+    .cat-card .blur i:nth-child(4) { left: 58%; top: 44%; width: 18%; height: 8%; background: var(--card); }
+    .cat-card .lk {
+      position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: color-mix(in srgb, var(--card) 88%, transparent); color: var(--ink);
+      font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); backdrop-filter: blur(4px);
+    }
+    .cat-card .lk svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cat-card.is-locked { cursor: default; }
+    .cat-card.is-locked .d { filter: blur(3.5px); user-select: none; }
+    .cat-card .im.txt { display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--c); font-family: var(--mono); font-weight: 600; font-size: 1.6rem; }
+    .cat-card .n { display: block; margin-top: 8px; font-weight: 700; font-size: 0.98rem; line-height: 1.25; }
+    .cat-card .d { display: block; margin-top: 2px; font-size: 0.86rem; line-height: 1.35; color: var(--grey); }
+    .cat-card .go { color: var(--c); }
+    @media (prefers-reduced-motion: no-preference) {
+      .cat-pop.open { animation: popIn 0.35s var(--ease); }
+      .cat-pop.open .cat-card { animation: dealIn 0.5s var(--ease) both; animation-delay: calc(var(--k) * 60ms); }
+    }
+    .calm .cat-pop.open, .calm .cat-pop.open .cat-card { animation: none; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+    @keyframes dealIn { from { opacity: 0; transform: translateY(14px) rotate(var(--r, 0deg)); } }
+    @media (max-width: 600px) {
+      .cat-pop .cards { overflow-x: auto; scrollbar-width: none; }
+      .cat-card { width: 138px; }
+    }
   </style>
 </head>
 
@@ -1667,7 +1780,7 @@
           <li class="hide-sm"><a class="nav-link" href="#home" data-key="h"><kbd>H</kbd>Home</a></li>
           <li><a class="nav-link" href="#work" data-key="w"><kbd>W</kbd>Work</a></li>
           <li><a class="nav-link" href="#experience" data-key="e"><kbd>E</kbd>Experience</a></li>
-          <li><a class="nav-link" href="Business/resume/Temiloluwa-Akinbote-Resume.pdf?v=2026-12" id="cv-link"
+          <li><a class="nav-link" href="Business/resume/Temiloluwa-Akinbote-Resume.pdf?v=2026-12-07" id="cv-link"
               data-key="r" data-action="resume"><kbd>R</kbd>Résumé</a></li>
           <li class="nav-item" id="misc">
             <button class="nav-link" type="button" id="misc-btn" aria-expanded="false" aria-controls="misc-menu"
@@ -1708,7 +1821,8 @@
   <main>
     <!-- HERO -->
     <section class="hero wrap" id="home" aria-label="Introduction">
-      <h1 id="hero-h">I'm <b>Temi</b>, a product designer working across fintech, healthcare and B2B SaaS</h1>
+      <h1 id="hero-h">I'm <b>Temi</b>, a product designer working across <button type="button" class="cat" data-cat="fintech" aria-expanded="false" aria-controls="cat-pop">fintech</button>, <button type="button" class="cat" data-cat="health" aria-expanded="false" aria-controls="cat-pop">healthcare</button>, <button type="button" class="cat" data-cat="gov" aria-expanded="false" aria-controls="cat-pop">govtech</button> and <button type="button" class="cat" data-cat="saas" aria-expanded="false" aria-controls="cat-pop">B2B SaaS</button></h1>
+      <div class="cat-pop" id="cat-pop" role="region" aria-live="polite" hidden></div>
       <p class="sub" data-reveal style="--d:.5s">From early research through to working, shipped code. Most of my work
         is about the moments people have to trust a product with their money or their data.</p>
 
@@ -2097,7 +2211,7 @@
       <span class="sheet s2"></span>
       <span class="sheet s1"></span>
       <div class="paper">
-        <img src="./Business/resume/resume-page-1.webp?v=2026-12" alt="" width="1081" height="1400" loading="lazy">
+        <img src="./Business/resume/resume-page-1.webp?v=2026-12-07" alt="" width="1081" height="1400" loading="lazy">
         <span class="shine"></span>
         <span class="fold"></span>
       </div>
@@ -2107,9 +2221,9 @@
     <div class="cv-bar">
       <b id="cv-title">Résumé</b>
       <div class="cv-actions">
-        <a class="pill solid" href="Business/resume/Temiloluwa-Akinbote-Resume.pdf?v=2026-12"
+        <a class="pill solid" href="Business/resume/Temiloluwa-Akinbote-Resume.pdf?v=2026-12-07"
           download="Temiloluwa Akinbote - Resume.pdf">Download PDF</a>
-        <a class="pill" href="Business/resume/Temiloluwa-Akinbote-Resume.pdf?v=2026-12" target="_blank"
+        <a class="pill" href="Business/resume/Temiloluwa-Akinbote-Resume.pdf?v=2026-12-07" target="_blank"
           rel="noopener noreferrer">Open ↗</a>
         <button class="pill" type="button" id="cv-close" aria-label="Close résumé">✕</button>
       </div>
@@ -2117,7 +2231,7 @@
     <div class="cv-body" id="cv-body">
       <div id="cv-fallback">
         <div class="paper cv-paper">
-          <img src="./Business/resume/resume-page-1.webp?v=2026-12" alt="Page one of Temiloluwa Akinbote's résumé" width="1081"
+          <img src="./Business/resume/resume-page-1.webp?v=2026-12-07" alt="Page one of Temiloluwa Akinbote's résumé" width="1081"
             height="1400" loading="lazy">
         </div>
         <p>Download the PDF to keep a copy.</p>
@@ -2196,11 +2310,135 @@
                 frag.appendChild(s);
               });
               n.replaceWith(frag);
-            } else if (n.nodeType === 1) wrapWords(n);
+            } else if (n.nodeType === 1 && n.classList.contains('cat')) { n.classList.add('w'); n.style.setProperty('--i', i++); }
+            else if (n.nodeType === 1) wrapWords(n);
           });
         };
         wrapWords(h);
       }
+
+      /* ── Hero name: cycles fonts, colours and textures ── */
+      const nameB = h && h.querySelector('b');
+      if (nameB && !calm()) {
+        const fl = document.createElement('link');
+        fl.rel = 'stylesheet';
+        fl.href = 'https://fonts.googleapis.com/css2?family=Fraunces:wght@900&family=Bricolage+Grotesque:wght@800&family=DM+Serif+Display&family=Unbounded:wght@800&family=Caprasimo&family=Pixelify+Sans:wght@700&family=Archivo+Black&family=Alfa+Slab+One&display=swap&text=Temi';
+        document.head.appendChild(fl);
+        const host = nameB.querySelector('.w') || nameB;
+        const word = host.textContent.trim();
+        host.textContent = '';
+        const nm = document.createElement('span');
+        nm.className = 'nm';
+        const sr = document.createElement('span');
+        sr.className = 'sr-only'; sr.textContent = word;
+        host.append(sr, nm);
+        const N = 9, vs = [];
+        for (let k = 0; k < N; k++) {
+          const v = document.createElement('span');
+          v.className = 'v v' + k; v.textContent = word; v.setAttribute('aria-hidden', 'true');
+          nm.appendChild(v); vs.push(v);
+        }
+        vs[0].classList.add('on');
+        /* Scale each font so every version is about as wide as the plain one, so the line never reflows */
+        const fit = () => {
+          vs.forEach((v) => v.style.setProperty('--s', 1));
+          const base = vs[0].getBoundingClientRect().width;
+          vs.forEach((v, k) => {
+            if (!k) return;
+            const w = v.getBoundingClientRect().width;
+            if (w) v.style.setProperty('--s', Math.min(1.25, Math.max(0.72, base / w)).toFixed(3));
+          });
+        };
+        fit();
+        fl.onload = () => document.fonts.ready.then(fit);
+        document.fonts.ready.then(fit);
+        addEventListener('resize', fit);
+        let cur = 0, paused = false, seen = true;
+        new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(nm);
+        nm.addEventListener('mouseenter', () => { paused = true; });
+        nm.addEventListener('mouseleave', () => { paused = false; });
+        setInterval(() => {
+          if (calm()) { if (cur) { vs[cur].classList.remove('on'); cur = 0; vs[0].classList.add('on'); } return; }
+          if (paused || !seen || document.hidden) return;
+          vs[cur].classList.remove('on');
+          cur = (cur + 1) % N;
+          vs[cur].classList.add('on');
+        }, 800);
+      }
+
+      /* ── Hero categories ── */
+      const CATS = {
+        fintech: { label: 'Fintech', items: [
+          { n: 'FlurryPay', d: 'Crypto wallet and exchange · Live', img: './Business/thumbs/flurrypay.webp', href: 'flurrypay.html' },
+          { n: 'NACOS Payment', d: 'University dues payments · Live', img: './Business/thumbs/nacos.webp', href: '#p-nacos' },
+          { n: 'AfriRemote', d: 'Escrow and invoicing for contractors', t: 'AR' } ] },
+        health: { label: 'Healthcare', items: [
+          { n: 'Carebrij', d: 'Doctors, prescriptions and pharmacies · Live', img: './Business/thumbs/carebrij.webp', href: 'carebrij.html' },
+          { n: 'Mane·Lens', d: 'Hair analysis from a few photos', img: './Business/thumbs/manelens.webp', href: 'manelens.html' },
+          { n: 'Vitalinq', d: 'Hospital-bed tracking · 2nd place', t: 'VQ' } ] },
+        gov: { label: 'Govtech', items: [
+          { n: 'St. Kitts & Nevis Ministry of Transport', d: 'Permits in 3–5 days, down from 10–15', t: 'KN' } ] },
+        saas: { label: 'B2B SaaS', items: [
+          { n: 'Roosta', d: 'Enterprise HR', img: './Business/thumbs/roosta.webp', href: '#p-roosta' },
+          { n: 'Demsee', d: 'AI marketing for small businesses', t: 'DM' },
+          { n: 'MLS Realty', d: 'Tenant portal · payment drop-off down 25%', t: 'ML' } ] }
+      };
+      const pop = document.getElementById('cat-pop');
+      const heroEl = document.getElementById('home');
+      const catBtns = [...document.querySelectorAll('.cat')];
+      let openBtn = null, hideT = 0, quiet = false;
+      const escH = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const place = (btn) => {
+        const hb = heroEl.getBoundingClientRect(), bb = btn.getBoundingClientRect();
+        const w = pop.offsetWidth;
+        let left = bb.left - hb.left + bb.width / 2 - w / 2;
+        left = Math.max(16 - hb.left, Math.min(left, innerWidth - 16 - hb.left - w));
+        pop.style.left = left + 'px';
+        pop.style.top = (bb.bottom - hb.top + 12) + 'px';
+      };
+      const showCat = (btn) => {
+        clearTimeout(hideT);
+        if (openBtn === btn) return;
+        const c = CATS[btn.dataset.cat];
+        catBtns.forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));
+        pop.style.setProperty('--c', getComputedStyle(btn).getPropertyValue('--c'));
+        const count = c.items.length;
+        pop.innerHTML = `<p class="lbl"><b>${c.label}</b> · ${count} ${count === 1 ? 'project' : 'projects'}</p><div class="cards">`
+          + c.items.map((it, k) => {
+            const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+            const im = it.img ? `<span class="im"><img src="${it.img}" alt="" loading="lazy"></span>`
+              : `<span class="im locked"><span class="blur" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lk">${lock}Private</span></span>`;
+            const inner = `${im}<span class="n">${escH(it.n)}</span>` + (it.img ? `<span class="d">${escH(it.d)}${it.href ? ' <span class="go">→</span>' : ''}</span>` : '<span class="d" aria-hidden="true">Details kept private</span>');
+            const st = `style="--k:${k};--r:${[-3, 2, -1][k % 3]}deg"`;
+            return it.href ? `<a class="cat-card" href="${it.href}" ${st}>${inner}</a>` : `<div class="cat-card is-locked" ${st}>${inner}</div>`;
+          }).join('') + '</div>';
+        pop.hidden = false;
+        pop.classList.remove('open'); void pop.offsetWidth; pop.classList.add('open');
+        place(btn);
+        h.classList.add('picking');
+        openBtn = btn;
+      };
+      const hideCat = () => {
+        pop.hidden = true; pop.classList.remove('open');
+        catBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        h.classList.remove('picking');
+        openBtn = null;
+      };
+      const later = () => { clearTimeout(hideT); hideT = setTimeout(hideCat, 220); };
+      catBtns.forEach((btn) => {
+        if (finePointer) {
+          btn.addEventListener('mouseenter', () => showCat(btn));
+          btn.addEventListener('mouseleave', later);
+        }
+        btn.addEventListener('focus', () => { if (!quiet) showCat(btn); });
+        btn.addEventListener('click', () => { if (openBtn === btn && !finePointer) hideCat(); else showCat(btn); });
+      });
+      pop.addEventListener('mouseenter', () => clearTimeout(hideT));
+      pop.addEventListener('mouseleave', later);
+      document.addEventListener('focusin', (e) => { if (openBtn && !pop.contains(e.target) && !e.target.closest('.cat')) hideCat(); });
+      document.addEventListener('click', (e) => { if (openBtn && !pop.contains(e.target) && !e.target.closest('.cat')) hideCat(); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && openBtn) { const b = openBtn; hideCat(); quiet = true; b.focus({ preventScroll: true }); quiet = false; } });
+      addEventListener('resize', () => { if (openBtn) place(openBtn); });
 
       /* ── Reveal on scroll ── */
       const items = document.querySelectorAll('[data-reveal], #mosaic');
